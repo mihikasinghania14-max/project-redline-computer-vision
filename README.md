@@ -14,7 +14,7 @@ lamp.
 This repository builds on my 2025 working paper. It contains the dataset, the training and
 evaluation code, four trained model configurations, a web demo and the paper.
 
-**Paper:** [paper/redline_paper.pdf](paper/redline_paper.pdf) (LaTeX source in [paper/latex/](paper/latex))
+**Paper:** [read it on GitHub](paper/redline_paper.pdf) or [download the PDF](https://github.com/mihikasinghania14-max/project-redline-computer-vision/raw/main/paper/redline_paper.pdf) (LaTeX source in [paper/latex/](paper/latex))
 
 ![System overview](docs/figures/system_overview.png)
 
@@ -183,5 +183,4 @@ If you use this work, please cite it using [CITATION.cff](CITATION.cff).
 ## Acknowledgements
 
 Thanks to the Kanpur Traffic Police, the Office of the Mayor of Kanpur, the drivers who took part,
-Ishan Mittal for reviewing the 2025 draft, and the authors of the RVCE, IRUVD, ExDark and Roboflow
-night-vehicle datasets.
+and the authors of the RVCE, IRUVD, ExDark and Roboflow night-vehicle datasets.
