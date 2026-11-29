@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../../docs/figures/}}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.12}
+
+\hypersetup{pdfauthor={Mihika Singhania},
+  pdftitle={Seeing the Unlit Rear: Detecting Missing Rear Conspicuity Cues on Vehicles in Low-Light Road Images}}
+
+\title{\textbf{Seeing the Unlit Rear: Detecting Missing Rear Conspicuity Cues on Vehicles in Low-Light Road Images}}
+\author{Mihika Singhania\\[2pt]\small Project Redline, Kanpur, India}
+\date{\small Revised version, November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Being hit from behind is the largest single category of road-crash deaths in India, and many
+of the vehicles most at risk, such as rickshaws and small goods carriers, run at night without working
+rear reflectors. A 2025 working paper by the author trained a YOLOv8 detector on about 850 night-time
+images, hand-annotated in LabelImg, to separate vehicle rears that show a reflector from those that do
+not, and reported a precision of 0.81. The images, labels and weights from that study were not kept.
+This paper rebuilds the study from its description and tests it more strictly. Rebuilding the
+850-image set from the same public sources was not possible: after 2,762 candidate vehicles were
+reviewed, 259 images contained vehicle rears that could be judged, and these were hand-annotated in
+LabelImg (340 rears, of which only 41 show no red rear cue). Images that show the same vehicle or scene
+were kept in one split, and the evaluation rules were fixed before the results were known. On the
+held-out test set the rebuilt detector reaches an F1 score of 0.66 (95\% interval 0.55 to 0.76). Neither
+brightness normalisation, a physically based night augmentation, nor the two together improved on
+it. A first training round on a random split had suggested a large gain, which disappeared once
+repeated vehicles were separated. Image edits show that the detector relies on visible red lamps to
+recognise a marked rear but does not learn to flag a rear whose lamps are missing; of six unmarked
+rears in the test set, the best model flagged one. Public night-time imagery contains too few unmarked
+rears, and almost no Indian informal vehicles, for this task to be learned well. Purpose-collected
+footage is the necessary next step.
+\end{abstract}
+
+\section{Introduction}
+
+India recorded 168,491 road-crash deaths in 2022, and the largest category by collision type was
+being hit from behind, at 19.5\% of fatalities \citep{morth2023}. The risk is highest after dark, and it
+falls on the people least protected: drivers of cycle-rickshaws, e-rickshaws, auto-rickshaws, hand carts
+and small goods carriers, many of which carry no working rear reflector even though Rule 104 of the
+Central Motor Vehicles Rules, 1989 requires one.
+
+The 2025 working paper on which this study builds asked whether computer vision could measure the
+problem. Rather than detecting vehicles in general, it proposed detecting vehicle rears and deciding
+whether each one shows a rear reflector. A model of this kind could serve as an audit tool, for example
+to count unmarked vehicles in night footage from a fixed camera, rather than as a driver-assistance
+system. The paper reported promising numbers, but its data, code and weights were not retained, so
+none of them could be checked.
+
+This revision reconstructs that study and examines it critically. It documents what the original
+sources actually contain, rebuilds the dataset and training pipeline, evaluates four models with
+complete metrics and uncertainty estimates, and tests directly whether the models detect the absence
+of a reflector or only the presence of lit vehicles. Figure~\ref{fig:overview} summarises the system.
+All code, labels and results are released with the paper.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{system_overview.png}
+  \caption{Overview of the system, from night-time images to detection, evaluation and the road-safety
+  work in Kanpur. All numbers in the figure are computed from the released files.}
+  \label{fig:overview}
+\end{figure}
+
+\section{Background}
+
+Detection models trained on benchmark datasets such as KITTI \citep{geiger2012}, Cityscapes
+\citep{cordts2016} and Waymo Open \citep{sun2020} mostly see well-lit and well-regulated traffic.
+Several datasets address low light. ExDark contains 7,363 low-light photographs across twelve object
+classes \citep{loh2019}, and PVDN contains 59,746 grayscale frames of oncoming vehicles and their light
+reflections on rural roads \citep{ohnemus2020}. IRUVD covers Indian vehicle types, including
+auto-rickshaws and cycle-rickshaws, but in daylight \citep{ali2023}. None of these datasets labels whether
+a vehicle rear carries a conspicuity marking.
+
+Models inherit the blind spots of their training data \citep{buolamwini2018,mehrabi2021}. In this task
+the blind spot is specific. The case of interest, an unlit and unmarked vehicle rear, is under-represented
+in public photographs because such vehicles are, by definition, hard to photograph. The YOLO family of
+detectors \citep{jocher2020,jocher2023} is a standard choice for real-time detection; YOLOv8 is
+anchor-free and is trained with a box-regression loss, a distribution focal loss and a classification
+loss.
+
+\section{The 2025 study}
+
+The 2025 working paper assembled about 850 images from four public sources (RVCE about 400, IRUVD about
+300, ExDark about 100 and PVDN about 50) and annotated them by hand in LabelImg as showing a rear
+reflector or not. It trained YOLOv8 at an input size of 416 pixels with brightness reduction, blur,
+contrast reduction, synthetic glare and noise as augmentation. Its reported results are reproduced
+unchanged in Table~\ref{tab:orig}. The paper also reported that mean detection confidence fell from
+0.84 to 0.45 as image brightness was lowered across settings it labelled 50 to 0 lux.
+
+\begin{table}[H]
+\centering
+\caption{Results reported by the 2025 study (not reproducible; data and code were not retained).}
+\label{tab:orig}
+\begin{tabular}{lccc}
+\toprule
+Dataset & Precision & IoU & Visibility score \\
+\midrule
+RVCE night-time & 0.81 & 0.70 & 0.77 \\
+IRUVD & 0.75 & 0.65 & 0.70 \\
+PVDN & 0.68 & 0.58 & 0.60 \\
+ExDark & 0.73 & 0.63 & 0.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Several features of the report limit what it can support. Only precision is given, without recall, mAP,
+a confidence threshold or the size of the test set, so a single operating point cannot be compared with
+anything else. The described loss (objectness, GIoU and class) and anchor tuning belong to YOLOv5 rather
+than YOLOv8. The lux values were not measured; they are brightness settings applied to images. The
+visibility score, defined as $0.6\times\textrm{brightness} + 0.4\times\textrm{confidence}$, evaluates to
+0.364 for the paper's own worked example rather than the 0.283 printed. Finally, PVDN contains only
+grayscale front views of oncoming vehicles, which cannot show a red rear reflector, and the RVCE export
+consists of three augmented copies of each of 510 source images, so a random split places near-copies of
+the same image in training and test.
+
+\section{Data}
+
+\subsection{Sources}
+
+The reconstruction set out to rebuild the original set of about 850 hand-annotated night-time images
+from the same public sources. Inspecting those sources showed why this could not be done. The RVCE set
+on Roboflow Universe holds 510 unique images, mostly daytime and grayscale photographs of cars, of which
+only 53 are low-light colour images. IRUVD's 4,000 images are daylight street photographs taken facing
+the traffic. ExDark's car, bus and motorbike folders hold 1,668 low-light photographs, most of them
+front or side views. PVDN was excluded because it cannot show rear reflectors. A fifth source, a night
+dashcam set of 150 frames recorded from a following car and released under CC~BY~4.0, was added because
+it consists mainly of rear views.
+
+\subsection{Annotation}
+
+From these sources, 1,598 low-light colour images were selected. A COCO-pretrained YOLOv8m detector
+proposed vehicle boxes, and each of the 2,762 proposed vehicles was reviewed and coded as a rear with a
+visible red cue, a rear with no red cue, a rear that could not be judged, a front or side view, or not a
+vehicle. A rear counts as marked when a red reflector, red retroreflective tape or a red rear lamp is
+visible; in ordinary night photographs a lit tail-lamp and an illuminated reflector cannot be told apart,
+so the label describes what a following driver or camera can see. Images were kept when they contained at
+least one judgeable rear and no unjudgeable one. The author then annotated the kept images by hand in
+LabelImg, and her annotations agreed with the review codes. The resulting labels are released in YOLO
+and Pascal VOC (LabelImg) formats.
+
+\subsection{Resulting dataset}
+
+The final dataset contains 259 hand-annotated images with 340 labelled rears, far short of the 850
+images of the original study (Table~\ref{tab:data}, Figure~\ref{fig:funnel}). Of the 2,762 reviewed
+vehicles, 58\% were front or side views, 23\% were not usable vehicles, and 14\% were judgeable rears.
+Among the judgeable rears, 89\% showed a red cue, almost always a lit tail-lamp. The shortfall against
+850 images is therefore itself a finding about public data: cameras record what is visible, and an unlit
+rear is exactly what they fail to record. Adding images without judgeable rears to reach 850 would have
+produced incorrect labels and was not done.
+
+\begin{table}[H]
+\centering
+\caption{Hand-annotated dataset by source.}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+Source & Images & Marked rears & Unmarked rears \\
+\midrule
+ExDark & 147 & 172 & 29 \\
+Night dashcam & 89 & 101 & 12 \\
+RVCE & 13 & 14 & 0 \\
+IRUVD & 10 & 12 & 0 \\
+\midrule
+Total & 259 & 299 & 41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{data_funnel.png}
+  \caption{Left: outcome of the review of 2,762 proposed vehicles. Right: labelled rears in the kept
+  images by source.}
+  \label{fig:funnel}
+\end{figure}
+
+\subsection{Splitting without repeated vehicles}
+
+Dashcam frames come from a small number of drives, and some ExDark and IRUVD photographs show the same
+vehicle twice. Images were therefore linked whenever their whole-image hashes were nearly identical or a
+labelled rear in one closely resembled a rear in the other (cosine similarity of grayscale crops of at
+least 0.75). The 185 resulting groups were assigned whole to training (182 images; 216 marked and 29
+unmarked rears), validation (40 images; 40 and 6) and test (37 images; 43 and 6). After splitting, no
+validation or test rear resembled a training rear above a similarity of 0.85.
+
+\section{Method}
+
+The baseline, B0, follows the 2025 description as closely as the report allows: YOLOv8n pretrained on
+COCO, an input size of 416 pixels, up to 60 epochs with early stopping after 20 epochs without
+improvement, a batch size of 16 and a fixed seed, with two augmented copies of each training image drawn
+from the paper's augmentation family. Three variants each change one thing. E1 applies an adaptive gamma
+correction followed by contrast-limited adaptive histogram equalisation \citep{zuiderveld1994} to the
+luminance channel of every image, which brightens dark scenes without changing the hue of red lamps. E2
+replaces the augmentation with one modelled on low light: darkening in linear light with sensor noise,
+glare added after darkening, motion blur and compression artefacts. E4 combines E1 and E2. A fifth
+variant with a larger input size was started but not completed, because a single epoch took about 4.5
+minutes on the CPU available.
+
+For each model the confidence threshold was chosen on the validation set as the value that maximised
+the F1 score pooled over both classes, and was then applied once to the test set. The model with the
+highest validation mAP at an IoU of 0.5 was designated R1. Precision, recall, F1 and mAP were computed
+with released code whose mAP agrees with the COCO evaluation toolkit to within 0.001; 95\% intervals come
+from 500 bootstrap resamples of test images, and differences from the baseline from 1,000 paired
+resamples. These rules, together with the criterion for calling a variant an improvement (a paired F1
+difference whose 95\% interval lies above zero), were committed to the public repository before any
+model of the final round had finished training.
+
+Two further experiments probe behaviour. The first repeats the 2025 darkening test, but labels the axis
+as photographic stops rather than lux, and uses a darkening model that no network saw in training
+(gamma-space scaling, shot noise and JPEG compression). The second edits images to test whether a model
+responds to the absence of a cue. For each marked rear in the validation and test sets, the bright and red
+pixels inside the box were removed by inpainting; as a control, the same number of random pixels was
+removed instead; and the whole image was also converted to grayscale. For each unmarked rear, two red
+lamps were painted at tail-lamp positions, and the same lamps were painted on empty background.
+
+\section{Results}
+
+\subsection{Detection}
+
+Table~\ref{tab:results} and Figure~\ref{fig:ci} give the test results. The baseline reaches an F1 score
+of 0.66. None of the variants met the improvement criterion: the paired differences in F1 were $+0.02$
+for E1, $-0.05$ for E2 and $-0.02$ for E4, with every interval including zero. E1 was chosen as R1 on
+validation (validation mAP 0.69, against 0.58 for B0, 0.57 for E4 and 0.52 for E2), but this is a
+selection rather than a demonstrated improvement. When reflector status is ignored, all models find
+vehicle rears with an F1 between 0.66 and 0.70. Inference takes about 46~ms per image on a laptop CPU.
+
+\begin{table}[H]
+\centering
+\caption{Held-out test results (37 images, 49 rears). Brackets give 95\% bootstrap intervals; the last
+column is the paired difference in F1 from the baseline.}
+\label{tab:results}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Model & Change & Precision & Recall & F1 & $\Delta$F1 vs B0 \\
+\midrule
+B0 & none & 0.69 [0.57, 0.84] & 0.63 [0.51, 0.75] & 0.66 [0.55, 0.76] & \\
+E1 (R1) & gamma + CLAHE & 0.67 [0.54, 0.82] & 0.69 [0.56, 0.81] & 0.68 [0.57, 0.80] & $+$0.02 [$-$0.06, $+$0.11] \\
+E2 & night augmentation & 0.69 [0.59, 0.84] & 0.55 [0.41, 0.69] & 0.61 [0.50, 0.72] & $-$0.05 [$-$0.14, $+$0.05] \\
+E4 & E1 and E2 & 0.65 [0.52, 0.79] & 0.63 [0.51, 0.76] & 0.64 [0.53, 0.75] & $-$0.02 [$-$0.10, $+$0.06] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{results_ci.png}
+  \caption{Precision, recall and F1 on the held-out test set with 95\% bootstrap intervals.}
+  \label{fig:ci}
+\end{figure}
+
+The six unmarked rears in the test set are where the models fail. B0 flagged none of them, calling two
+marked and missing four; E1 and E2 flagged one each, and E4 none. False flags of an unmarked rear on
+background numbered four for B0, eight for E1, six for E2 and three for E4. Figure~\ref{fig:examples}
+shows R1 on eight held-out dashcam frames: both unmarked rears are missed, and its single flag falls on a
+car that is only partly in view.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{examples_r1.png}
+  \caption{R1 on eight held-out night dashcam frames (CC~BY~4.0). Titles in red mark disagreement
+  with the labels.}
+  \label{fig:examples}
+\end{figure}
+
+\subsection{What the models respond to}
+
+Table~\ref{tab:cue} and Figure~\ref{fig:cue} show the image-editing experiment. Removing the red cue from
+a marked rear mostly made the vehicle disappear. For B0, 26 of 83 edited rears were missed, against 16
+when random pixels were removed, while the number flagged as unmarked rose only from two to six. The
+other models behaved in the same way. In the opposite direction, painting red lamps onto the twelve
+unmarked rears turned ten of them into marked rears for every model. The red cue therefore drives the
+decision that a rear is marked, but its absence has not been learned as a signal of an unmarked rear.
+
+\begin{table}[H]
+\centering
+\caption{Edited marked rears from the validation and test sets ($n = 83$): numbers predicted marked,
+predicted unmarked, and missed.}
+\label{tab:cue}
+\begin{tabular}{lcccc}
+\toprule
+Model & Unedited & Random pixels removed & Lamps removed & Grayscale \\
+\midrule
+B0 & 65 / 3 / 15 & 65 / 2 / 16 & 51 / 6 / 26 & 43 / 10 / 30 \\
+E1 & 63 / 2 / 18 & 62 / 3 / 18 & 50 / 2 / 31 & 46 / 6 / 31 \\
+E2 & 52 / 5 / 26 & 50 / 5 / 28 & 37 / 9 / 37 & 34 / 16 / 33 \\
+E4 & 68 / 0 / 15 & 67 / 0 / 16 & 56 / 1 / 26 & 53 / 4 / 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{cue_probe.png}
+  \caption{Predictions for 83 marked rears before and after their red cue is removed.}
+  \label{fig:cue}
+\end{figure}
+
+Lamps painted on empty background produced a detection in 3 of 39 patches for B0 and 2 for E1, but in 10
+for E2 and 20 for E4. The night augmentation, which adds glare and bright blooms during training,
+appears to have taught those two models to accept an isolated bright red blob as a vehicle.
+
+\subsection{Darkness}
+
+All models kept an F1 above 0.5 for two stops of darkening and fell sharply after three
+(Table~\ref{tab:dark}, Figure~\ref{fig:dark}). At four stops the two models with brightness
+normalisation retained 0.22 and 0.26 while B0 and E2 fell below 0.1; these are single training runs
+without intervals and indicate a direction to test rather than a result. On the training-style
+darkening, the mean confidence of B0's correct detections fell only from 0.83 to 0.70 over five stops
+while its recall fell from 0.63 to 0.24. The model mostly stops detecting rather than detecting with
+less confidence, so the mean confidence measured in 2025 understates the effect of darkness. Recall is
+also lower in darker test images: 0.43 to 0.52 for images with a mean brightness of 25 to 50 out of 255,
+and 0.68 to 0.82 for images between 50 and 85.
+
+\begin{table}[H]
+\centering
+\caption{Test F1 after darkening by 0 to 5 photographic stops, using a degradation not seen in training.}
+\label{tab:dark}
+\begin{tabular}{lcccccc}
+\toprule
+Model & 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+B0 & 0.66 & 0.62 & 0.52 & 0.35 & 0.08 & 0.00 \\
+E1 & 0.68 & 0.57 & 0.53 & 0.41 & 0.22 & 0.11 \\
+E2 & 0.61 & 0.57 & 0.55 & 0.37 & 0.07 & 0.00 \\
+E4 & 0.63 & 0.62 & 0.59 & 0.41 & 0.26 & 0.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{darkness_heldout.png}
+  \caption{Test F1 as images are darkened with a degradation that no model saw in training.}
+  \label{fig:dark}
+\end{figure}
+
+\subsection{Errors}
+
+Most false detections on the test set are real vehicles rather than scenery. Front views with lit
+headlights were taken for marked rears, front views without lights and vehicles in fog for unmarked
+rears, and some genuine rears were never labelled because the proposal detector had not boxed them. The
+last group lowers the measured precision by an unknown amount. Missed rears are mostly low-resolution
+vehicles, rears seen at an angle, scooters and motorcycles, and unmarked rears.
+
+\subsection{The first training round}
+
+The models were trained twice. In the first round the images were split at random. A later check that
+compared every test rear with every training rear found the same vehicles on both sides of the split,
+in consecutive dashcam frames and repeated photographs; 13 of the 41 test images were affected. On that
+split, brightness normalisation appeared to raise F1 from 0.53 to 0.72, a paired difference of $+0.19$
+with an interval from $+0.05$ to $+0.34$. Restricted to the leak-free test images the difference fell to
+$+0.16$ with an interval that included zero, and after regrouping and retraining it is $+0.02$. The same
+check corrected two smaller faults in the first-round evaluation code. The first-round results are kept
+in the repository for reference.
+
+\section{Discussion}
+
+The reconstruction supports the qualitative picture of the 2025 study: a small detector can find lit
+vehicle rears at night, and its performance falls sharply as images darken. It does not support the
+quantitative claims. The 0.81 precision cannot be checked, the comparison between Indian and global data
+could not be repeated because the main Indian night-time source turned out to be mostly daytime and
+grayscale images, and none of the inexpensive changes tested here improved on the rebuilt baseline.
+
+The more important result concerns what the models learn. A detector that is meant to find unmarked
+vehicles must respond to the absence of a cue. The edited images show that these detectors respond to its
+presence instead: remove the lamps and the vehicle is lost; add lamps and an unmarked rear becomes
+marked. With only 41 unmarked rears in the whole dataset this is not surprising, and it is a property of
+the data rather than of the architecture. It also means that, in its present form, the detector cannot be
+used to count unmarked vehicles.
+
+The first training round illustrates a practical point for small datasets built from dashcam footage.
+Consecutive frames and repeated photographs make a random split optimistic, and the error is large enough
+to turn a null result into an apparently significant gain. Grouping images by vehicle and scene before
+splitting, and fixing the evaluation rules in advance, should be routine for this kind of data.
+
+\section{Application in Kanpur}
+
+The 2025 study led to reflector-fitting drives on informal vehicles carried out with the Kanpur Traffic
+Police in late 2025, which are documented by photographs. The project reports that more than 500
+recycled reflectors were fitted across six corridors with more than 16 officers, and the work was
+recognised by the Traffic Police during the road-safety month of November 2025; these counts were not
+independently recorded. The detector was not used to choose the corridors, which were selected with the
+police, and it was not trained on Kanpur footage. Earlier project materials mention a reduction of about
+30\% in near-miss incidents, but no survey records could be found, so that figure is not reported here.
+The released repository describes a stepped-wedge study, with treated and not-yet-treated corridors, that
+could measure the effect of the reflectors properly, using the detector as a counting aid with human
+checking once it can detect unmarked rears.
+
+\section{Limitations}
+
+The dataset is small and imbalanced, with 340 labelled rears of which 41 are unmarked and six are in the
+test set, so results for the unmarked class are indicative only. Lamps and passive reflectors are not
+distinguished. Almost none of the images show Indian informal vehicles at night. Each configuration was
+trained once on a CPU, and three variants were compared with one baseline without correction for
+multiple comparisons. The grouping relies on visual similarity, so frames from the same drive that look
+different may still share a scene. Rears that the proposal detector did not box are unlabelled. ExDark's
+terms restrict the trained weights to non-commercial research.
+
+\section{Conclusion}
+
+The 2025 study identified a real and under-studied problem, the vehicle that cannot be seen from behind at
+night. Rebuilt with a leakage-free split and evaluation rules fixed in advance, a YOLOv8n detector finds
+lit vehicle rears in low-light images with an F1 of 0.66 but does not detect the absence of a rear cue, and
+none of three inexpensive changes improves on it. The limiting factor is data. Public night-time imagery
+contains few unmarked rears and almost none of India's informal vehicles. A consented dataset of night
+footage from Kanpur's corridors, labelled to separate lamps from reflectors and rich in unmarked rears,
+would address both the detection problem and the measurement of the reflector campaign.
+
+\section*{Data and code availability}
+
+Code, labels, the grouped split, the evaluation protocol and all results are available in the project
+repository (\texttt{project-redline-computer-vision}). Images from the CC~BY~4.0 sources are included;
+ExDark and IRUVD images must be obtained from their providers, and a script places them in the dataset
+structure.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+
+\bibitem[Ali et~al.(2023)]{ali2023}
+Ali, A., Sarkar, R., and Das, D.~K. (2023). IRUVD: a new still-image based dataset for automatic vehicle
+detection. \emph{Multimedia Tools and Applications}. doi:10.1007/s11042-023-15365-2.
+
+\bibitem[Buolamwini and Gebru(2018)]{buolamwini2018}
+Buolamwini, J. and Gebru, T. (2018). Gender shades: intersectional accuracy disparities in commercial
+gender classification. \emph{Proceedings of Machine Learning Research}, 81:1--15.
+
+\bibitem[Cordts et~al.(2016)]{cordts2016}
+Cordts, M., Omran, M., Ramos, S., et~al. (2016). The Cityscapes dataset for semantic urban scene
+understanding. In \emph{CVPR}.
+
+\bibitem[Geiger et~al.(2012)]{geiger2012}
+Geiger, A., Lenz, P., and Urtasun, R. (2012). Are we ready for autonomous driving? The KITTI vision
+benchmark suite. In \emph{CVPR}.
+
+\bibitem[Jocher et~al.(2020)]{jocher2020}
+Jocher, G. et~al. (2020). YOLOv5. \url{https://github.com/ultralytics/yolov5}.
+
+\bibitem[Jocher et~al.(2023)]{jocher2023}
+Jocher, G., Chaurasia, A., and Qiu, J. (2023). Ultralytics YOLOv8.
+\url{https://github.com/ultralytics/ultralytics}.
+
+\bibitem[Loh and Chan(2019)]{loh2019}
+Loh, Y.~P. and Chan, C.~S. (2019). Getting to know low-light images with the Exclusively Dark dataset.
+\emph{Computer Vision and Image Understanding}, 178:30--42.
+
+\bibitem[Mehrabi et~al.(2021)]{mehrabi2021}
+Mehrabi, N., Morstatter, F., Saxena, N., Lerman, K., and Galstyan, A. (2021). A survey on bias and
+fairness in machine learning. \emph{ACM Computing Surveys}, 54(6):1--35.
+
+\bibitem[MoRTH(2023)]{morth2023}
+Ministry of Road Transport and Highways (2023). \emph{Road Accidents in India 2022}. Government of India.
+
+\bibitem[Ohnemus et~al.(2020)]{ohnemus2020}
+Ohnemus, L., Ewecker, L., Asan, E., et~al. (2020). Provident vehicle detection at night: the PVDN
+dataset. arXiv:2012.15376.
+
+\bibitem[Sun et~al.(2020)]{sun2020}
+Sun, P., Kretzschmar, H., Dotiwalla, X., et~al. (2020). Scalability in perception for autonomous
+driving: Waymo Open Dataset. In \emph{CVPR}.
+
+\bibitem[Zuiderveld(1994)]{zuiderveld1994}
+Zuiderveld, K. (1994). Contrast limited adaptive histogram equalization. In \emph{Graphics Gems IV},
+pages 474--485.
+
+\end{thebibliography}
+
+\end{document}
