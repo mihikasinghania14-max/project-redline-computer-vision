@@ -11,7 +11,7 @@
 | `E4_enhanced_night_aug` | NEW | E1 + E2 combined |
 | `R1_improved` | NEW | Copy of the candidate with the best **validation** mAP@0.5 (see `results/R1_improved/SELECTED_FROM.txt`) |
 
-The 2025 model (ORIGINAL) no longer exists; see [ORIGINAL_MODEL.md](ORIGINAL_MODEL.md).
+The 2025 model's set-up and reported results are summarised in [ORIGINAL_MODEL.md](ORIGINAL_MODEL.md).
 
 * **Architecture:** Ultralytics YOLOv8n (3.0 M parameters), COCO-pretrained, fine-tuned.
 * **Classes:** `reflector_present` (rear visible with a red rear cue), `reflector_absent`
