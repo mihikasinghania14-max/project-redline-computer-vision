@@ -1,0 +1,108 @@
+{
+ "B0_reconstructed_baseline": {
+  "original": {
+   "P->pred_present": 66,
+   "P->pred_absent": 13,
+   "P->missed": 19,
+   "A->missed": 3,
+   "A->pred_absent": 5
+  },
+  "lamps_erased": {
+   "P->pred_absent": 28,
+   "P->missed": 42,
+   "P->pred_present": 28
+  },
+  "random_erased": {
+   "P->pred_present": 62,
+   "P->pred_absent": 15,
+   "P->missed": 21
+  },
+  "grayscale": {
+   "P->pred_absent": 38,
+   "P->missed": 44,
+   "A->missed": 3,
+   "P->pred_present": 16,
+   "A->pred_absent": 5
+  },
+  "lamps_added": {
+   "A->missed": 2,
+   "A->pred_present": 6
+  },
+  "red_blobs_on_background": {
+   "nothing": 40
+  },
+  "n_background_patches": 40
+ },
+ "E1_enhanced_input": {
+  "original": {
+   "P->pred_present": 74,
+   "P->pred_absent": 1,
+   "P->missed": 23,
+   "A->missed": 2,
+   "A->pred_absent": 5,
+   "A->pred_present": 1
+  },
+  "lamps_erased": {
+   "P->missed": 38,
+   "P->pred_present": 59,
+   "P->pred_absent": 1
+  },
+  "random_erased": {
+   "P->missed": 31,
+   "P->pred_present": 66,
+   "P->pred_absent": 1
+  },
+  "grayscale": {
+   "P->missed": 45,
+   "P->pred_absent": 4,
+   "P->pred_present": 49,
+   "A->missed": 4,
+   "A->pred_present": 1,
+   "A->pred_absent": 3
+  },
+  "lamps_added": {
+   "A->missed": 2,
+   "A->pred_present": 6
+  },
+  "red_blobs_on_background": {
+   "nothing": 40
+  },
+  "n_background_patches": 40
+ },
+ "E4_enhanced_night_aug": {
+  "original": {
+   "P->pred_present": 76,
+   "P->missed": 18,
+   "A->missed": 2,
+   "P->pred_absent": 4,
+   "A->pred_absent": 5,
+   "A->pred_present": 1
+  },
+  "lamps_erased": {
+   "P->missed": 30,
+   "P->pred_present": 61,
+   "P->pred_absent": 7
+  },
+  "random_erased": {
+   "P->pred_present": 73,
+   "P->missed": 20,
+   "P->pred_absent": 5
+  },
+  "grayscale": {
+   "P->missed": 33,
+   "P->pred_absent": 11,
+   "P->pred_present": 54,
+   "A->missed": 2,
+   "A->pred_absent": 5,
+   "A->pred_present": 1
+  },
+  "lamps_added": {
+   "A->pred_present": 7,
+   "A->missed": 1
+  },
+  "red_blobs_on_background": {
+   "nothing": 40
+  },
+  "n_background_patches": 40
+ }
+}

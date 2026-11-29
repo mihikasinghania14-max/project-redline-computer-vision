@@ -1,0 +1,21 @@
+{
+ "n_images": 259,
+ "cross_split_pairs": [
+  {
+   "a": "exdark/Bus/2015_01915",
+   "b": "exdark/Motorbike/2015_05976",
+   "split_a": "train",
+   "split_b": "test",
+   "hamming": 9,
+   "identical": false
+  },
+  {
+   "a": "exdark/Car/2015_02434",
+   "b": "exdark/Motorbike/2015_05976",
+   "split_a": "train",
+   "split_b": "test",
+   "hamming": 10,
+   "identical": false
+  }
+ ]
+}

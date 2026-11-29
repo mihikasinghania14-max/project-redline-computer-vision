@@ -1,0 +1,14 @@
+name: R1_improved
+status: NEW
+notes: Selected model = E1_enhanced_input (highest validation mAP@0.5 among B0_reconstructed_baseline,
+  E1_enhanced_input, E2_night_aug, E4_enhanced_night_aug). Baseline plus adaptive-gamma
+  + CLAHE (luminance only) applied to every train/val/test image and at inference.
+data: data/yolo/enhanced_paper/data.yaml
+preprocess: enhance
+model: yolov8n.pt
+imgsz: 416
+epochs: 60
+patience: 20
+batch: 16
+seed: 42
+workers: 2

@@ -1,0 +1,12 @@
+name: E1_enhanced_input
+status: NEW
+notes: Baseline plus adaptive-gamma + CLAHE (luminance only) applied to every train/val/test image and at inference.
+data: data/yolo/enhanced_paper/data.yaml
+preprocess: enhance
+model: yolov8n.pt
+imgsz: 416
+epochs: 60
+patience: 20
+batch: 16
+seed: 42
+workers: 2

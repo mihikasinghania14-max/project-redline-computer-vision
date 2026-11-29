@@ -1,0 +1,12 @@
+name: E4_enhanced_night_aug
+status: NEW
+notes: Combination of E1 (adaptive gamma + CLAHE on luminance, applied at train and inference) and E2 (physical night augmentation). Added after E1 was evaluated; input 416 as B0.
+data: data/yolo/enhanced_v2/data.yaml
+preprocess: enhance
+model: yolov8n.pt
+imgsz: 416
+epochs: 60
+patience: 20
+batch: 16
+seed: 42
+workers: 2

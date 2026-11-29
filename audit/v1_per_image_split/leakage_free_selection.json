@@ -1,0 +1,31 @@
+{
+ "removed_val_images": [
+  "dashcam/05362342-810b-42be-9ae1-88dfa8ef87bc",
+  "dashcam/400b0412-21b2-4a9f-bfc2-6f8c8c2af1da",
+  "dashcam/487e9832-9799-423c-8901-196c69380b77",
+  "dashcam/4d7ab9a5-50ac-4033-9fc1-3aa2e01def20",
+  "dashcam/78b0a0dc-cd25-4a7d-a40a-f15e0eaf4378",
+  "dashcam/f2720919-0648-49d9-b192-38eb5a9a1243",
+  "dashcam/fa7ce758-12a4-4abf-b127-0812cbe75c5b",
+  "iruvd/2103"
+ ],
+ "results": {
+  "B0_reconstructed_baseline": {
+   "val_mAP50_full": 0.6531752939495274,
+   "val_mAP50_leak_free": 0.6152165026334233
+  },
+  "E1_enhanced_input": {
+   "val_mAP50_full": 0.6929509371662083,
+   "val_mAP50_leak_free": 0.6563229519858429
+  },
+  "E2_night_aug": {
+   "val_mAP50_full": 0.7821266330917847,
+   "val_mAP50_leak_free": 0.7577497991535862
+  },
+  "E4_enhanced_night_aug": {
+   "val_mAP50_full": 0.8078727059027535,
+   "val_mAP50_leak_free": 0.7823333852707826
+  }
+ },
+ "selected": "E4_enhanced_night_aug"
+}

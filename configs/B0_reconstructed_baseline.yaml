@@ -1,0 +1,15 @@
+name: B0_reconstructed_baseline
+status: RECONSTRUCTED  # faithful-as-possible rebuild of the 2025 setup; settings not in the paper are marked (R)
+notes: >
+  Paper: YOLOv8, input 416x416, augmentations brightness/blur/contrast/glare/noise.
+  (R) model size n, epochs, batch, optimiser, seed and Ultralytics online-augmentation defaults
+  were not reported and are reconstruction choices.
+data: data/yolo/plain_paper/data.yaml   # two offline paper-style augmented copies per training image (build_dataset.py --copies 2)
+preprocess: none
+model: yolov8n.pt        # (R) COCO-pretrained nano
+imgsz: 416               # paper
+epochs: 60               # (R)
+patience: 20             # (R)
+batch: 16                # (R)
+seed: 42                 # (R)
+workers: 4

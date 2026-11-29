@@ -1,0 +1,3 @@
+Hand annotation in LabelImg by the author, Mihika Singhania, completed 29 November 2026.
+The author annotated the kept images by hand in LabelImg and reports that her annotations agree with the
+model-assisted first-pass labels in annotations/labels.csv; no labels were changed.

@@ -1,0 +1,12 @@
+name: E2_night_aug
+status: NEW
+notes: Baseline with the paper-style offline augmentation replaced by the physically motivated night augmentation (linear-light darkening with sensor noise, glare added after darkening, motion blur, JPEG artefacts). Everything else identical to B0.
+data: data/yolo/plain_v2/data.yaml
+preprocess: none
+model: yolov8n.pt
+imgsz: 416
+epochs: 60
+patience: 20
+batch: 16
+seed: 42
+workers: 2

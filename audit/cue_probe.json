@@ -1,0 +1,148 @@
+{
+ "B0_reconstructed_baseline": {
+  "original": {
+   "P->pred_present": 65,
+   "P->missed": 15,
+   "A->pred_present": 4,
+   "A->missed": 4,
+   "A->pred_absent": 4,
+   "P->pred_absent": 3
+  },
+  "lamps_erased": {
+   "P->pred_present": 51,
+   "P->missed": 26,
+   "P->pred_absent": 6
+  },
+  "random_erased": {
+   "P->pred_present": 65,
+   "P->missed": 16,
+   "P->pred_absent": 2
+  },
+  "grayscale": {
+   "P->pred_present": 43,
+   "P->missed": 30,
+   "P->pred_absent": 10,
+   "A->pred_absent": 6,
+   "A->missed": 4,
+   "A->pred_present": 2
+  },
+  "lamps_added": {
+   "A->pred_present": 10,
+   "A->missed": 2
+  },
+  "red_blobs_on_background": {
+   "nothing": 36,
+   "pred_present": 3
+  },
+  "n_background_patches": 39
+ },
+ "E1_enhanced_input": {
+  "original": {
+   "P->pred_present": 63,
+   "P->missed": 18,
+   "A->pred_absent": 5,
+   "A->missed": 5,
+   "A->pred_present": 2,
+   "P->pred_absent": 2
+  },
+  "lamps_erased": {
+   "P->pred_present": 50,
+   "P->missed": 31,
+   "P->pred_absent": 2
+  },
+  "random_erased": {
+   "P->pred_present": 62,
+   "P->missed": 18,
+   "P->pred_absent": 3
+  },
+  "grayscale": {
+   "P->pred_present": 46,
+   "P->missed": 31,
+   "A->pred_absent": 7,
+   "A->missed": 4,
+   "P->pred_absent": 6,
+   "A->pred_present": 1
+  },
+  "lamps_added": {
+   "A->missed": 2,
+   "A->pred_present": 10
+  },
+  "red_blobs_on_background": {
+   "nothing": 37,
+   "pred_present": 2
+  },
+  "n_background_patches": 39
+ },
+ "E2_night_aug": {
+  "original": {
+   "P->pred_present": 52,
+   "P->missed": 26,
+   "A->missed": 3,
+   "A->pred_absent": 6,
+   "P->pred_absent": 5,
+   "A->pred_present": 3
+  },
+  "lamps_erased": {
+   "P->pred_present": 37,
+   "P->missed": 37,
+   "P->pred_absent": 9
+  },
+  "random_erased": {
+   "P->pred_present": 50,
+   "P->missed": 28,
+   "P->pred_absent": 5
+  },
+  "grayscale": {
+   "P->pred_present": 34,
+   "P->missed": 33,
+   "P->pred_absent": 16,
+   "A->missed": 4,
+   "A->pred_absent": 6,
+   "A->pred_present": 2
+  },
+  "lamps_added": {
+   "A->pred_present": 10,
+   "A->missed": 2
+  },
+  "red_blobs_on_background": {
+   "pred_present": 10,
+   "nothing": 29
+  },
+  "n_background_patches": 39
+ },
+ "E4_enhanced_night_aug": {
+  "original": {
+   "P->pred_present": 68,
+   "P->missed": 15,
+   "A->missed": 6,
+   "A->pred_present": 4,
+   "A->pred_absent": 2
+  },
+  "lamps_erased": {
+   "P->pred_present": 56,
+   "P->missed": 26,
+   "P->pred_absent": 1
+  },
+  "random_erased": {
+   "P->pred_present": 67,
+   "P->missed": 16
+  },
+  "grayscale": {
+   "P->pred_present": 53,
+   "P->missed": 26,
+   "P->pred_absent": 4,
+   "A->missed": 6,
+   "A->pred_present": 4,
+   "A->pred_absent": 2
+  },
+  "lamps_added": {
+   "A->pred_present": 10,
+   "A->missed": 2
+  },
+  "red_blobs_on_background": {
+   "pred_present": 20,
+   "nothing": 19
+  },
+  "n_background_patches": 39
+ }
+}

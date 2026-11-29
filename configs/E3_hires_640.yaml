@@ -1,0 +1,12 @@
+name: E3_hires_640
+status: NOT RUN (stopped at epoch 7 of 40; ~4.5 min/epoch on CPU made it impractical in this session)
+notes: Night augmentation (as E2) plus larger input (640 instead of 416) to keep small, distant tail-lamp/reflector cues. Fewer epochs (40) because of CPU cost.
+data: data/yolo/plain_v2/data.yaml
+preprocess: none
+model: yolov8n.pt
+imgsz: 640
+epochs: 40
+patience: 15
+batch: 16
+seed: 42
+workers: 2
