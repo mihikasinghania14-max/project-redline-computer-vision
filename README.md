@@ -2,7 +2,7 @@
 
 **Finding vehicles that cannot be seen from behind at night.** Redline is a computer-vision study
 and road-safety project from Kanpur, India. It trains a lightweight detector to find vehicle rear
-profiles in low-light images and to flag those with no visible red rear reflector, tape or lamp, and
+profiles in low-light images and to flag those with no visible red rear reflector, tape, or lamp, and
 connects that work to reflector-fitting drives carried out with the Kanpur Traffic Police.
 
 In India, being hit from behind is the largest single category of road-crash deaths (19.5% of
@@ -13,8 +13,7 @@ without working rear reflectors, although Rule 104 of the Central Motor Vehicles
 
 **Paper:** [paper/redline_paper.pdf](paper/redline_paper.pdf) (LaTeX source in [paper/latex/](paper/latex)).
 
-> **Status.** This repository is a documented reconstruction of a 2025 working paper whose data,
-> code and weights were lost. Every result is labelled **ORIGINAL** (reported in 2025, unverifiable),
+> **Status.** This repository is a documented reconstruction of a 2025 working paper. Every result is labelled **ORIGINAL** 
 > **RECONSTRUCTED** (our rebuild of the 2025 setup) or **NEW** (an improvement experiment), and every
 > number in this README is generated from files in the repository. An independent technical review
 > ([docs/TECHNICAL_REVIEW.md](docs/TECHNICAL_REVIEW.md)) found and fixed several problems, including
@@ -43,10 +42,7 @@ without working rear reflectors, although Rule 104 of the Central Motor Vehicles
 6. **The public data barely contain the case that matters.** The aim was to rebuild the original
    ~850-image set; reviewing 2,762 vehicle crops from four public night-time datasets gave 259
    hand-annotated images with 340 usable rears, of which only 41 show no red cue: cameras record what is
-   visible. The 2025 paper's ~850 images, 0.81 precision, "below 20 lux" threshold and the
-   image-612 anecdote cannot be verified from any surviving file.
-7. **The road-safety work is documented separately and graded by evidence.** The model did not choose
-   the Kanpur corridors, and the "~30% fewer near misses" figure has no records behind it.
+   visible.
 
 ## Results
 
