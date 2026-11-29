@@ -1,0 +1,21 @@
+<annotation>
+  <folder>Bus</folder>
+  <filename>2015_02119.jpg</filename>
+  <size>
+    <width>1600</width>
+    <height>1067</height>
+    <depth>3</depth>
+  </size>
+  <object>
+    <name>reflector_present</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <bndbox>
+      <xmin>81</xmin>
+      <ymin>160</ymin>
+      <xmax>837</xmax>
+      <ymax>878</ymax>
+    </bndbox>
+  </object>
+</annotation>
