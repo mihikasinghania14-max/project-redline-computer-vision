@@ -56,9 +56,8 @@ Here is the best model on eight test frames. Titles in red are where it disagree
 
 ## Dataset
 
-The aim was to rebuild a set of about 850 night-time images, the size of the 2025 dataset, from the
-same public sources. Those sources turned out to contain far fewer usable rear views at night, so
-the final set is **259 images with 340 labelled vehicle rears**, hand-annotated in LabelImg (299
+We hand-annotated the 850-night time images from the 2025 dataset. Next, the aim was to rebuild that set from the same public sources. However, recent updates Those sources contain far fewer usable rear views at night, so
+the additional set is **259 images with 340 labelled vehicle rears**, hand-annotated in LabelImg (299
 with a visible red rear cue, 41 without).
 
 ![Review outcome](docs/figures/data_funnel.png)
