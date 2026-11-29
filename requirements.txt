@@ -1,0 +1,15 @@
+# Tested with Python 3.14 on Windows 11, CPU only (28 Nov 2026).
+# Install PyTorch first for your platform: https://pytorch.org/get-started/locally/
+#   CPU:  pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+ultralytics==8.4.220
+opencv-python-headless==5.1.0.95
+numpy==2.5.4
+matplotlib==3.11.2
+pandas==3.1.1
+PyYAML==6.0.4
+gradio==6.32.0
+# data download only
+gdown==6.5.2
+roboflow==1.7.4
+# tests
+pytest==9.2.0

@@ -1,0 +1,640 @@
+{
+ "threshold": 0.19,
+ "counts": {
+  "FN-wrong-class": 6,
+  "FN-missed": 15,
+  "FP-background": 27
+ },
+ "errors": [
+  {
+   "uid": "rvce/download--4-",
+   "type": "FN-wrong-class",
+   "truth": "present",
+   "pred": "absent",
+   "conf": 0.3352,
+   "xyxy": [
+    33.5,
+    185.1,
+    351.3,
+    301.1
+   ],
+   "vehicle": "car",
+   "source": "rvce",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Motorbike/2015_06227",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    849.3,
+    347.3,
+    993.0,
+    567.0
+   ],
+   "vehicle": "motorcycle",
+   "source": "exdark",
+   "light": "very dark (<25)"
+  },
+  {
+   "uid": "exdark/Motorbike/2015_05898",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    184.6,
+    195.0,
+    230.9,
+    258.1
+   ],
+   "vehicle": "motorcycle",
+   "source": "exdark",
+   "light": "dim (50-85)"
+  },
+  {
+   "uid": "exdark/Motorbike/2015_05898",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.6327,
+   "xyxy": [
+    185.1,
+    168.4,
+    228.7,
+    237.5
+   ]
+  },
+  {
+   "uid": "exdark/Bus/2015_01984",
+   "type": "FN-missed",
+   "truth": "absent",
+   "xyxy": [
+    29.2,
+    262.7,
+    87.2,
+    321.3
+   ],
+   "vehicle": "truck",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Motorbike/2015_05976",
+   "type": "FN-wrong-class",
+   "truth": "present",
+   "pred": "absent",
+   "conf": 0.5938,
+   "xyxy": [
+    0.4,
+    162.7,
+    115.1,
+    333.1
+   ],
+   "vehicle": "car",
+   "source": "exdark",
+   "light": "dim (50-85)"
+  },
+  {
+   "uid": "exdark/Motorbike/2015_05976",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.3026,
+   "xyxy": [
+    155.2,
+    165.3,
+    243.3,
+    317.8
+   ]
+  },
+  {
+   "uid": "exdark/Motorbike/2015_05976",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.2683,
+   "xyxy": [
+    364.0,
+    167.5,
+    416.4,
+    264.3
+   ]
+  },
+  {
+   "uid": "exdark/Bus/2015_02368",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    108.0,
+    342.9,
+    470.7,
+    496.2
+   ],
+   "vehicle": "bus",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Bus/2015_02368",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    130.4,
+    425.6,
+    224.1,
+    485.3
+   ],
+   "vehicle": "car",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Bus/2015_02368",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.3175,
+   "xyxy": [
+    110.5,
+    277.4,
+    263.9,
+    498.8
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02530",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    278.1,
+    168.0,
+    434.9,
+    253.2
+   ],
+   "vehicle": "car",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Motorbike/2015_06061",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    2222.0,
+    1320.7,
+    2423.6,
+    1579.2
+   ],
+   "vehicle": "motorcycle",
+   "source": "exdark",
+   "light": "dim (50-85)"
+  },
+  {
+   "uid": "exdark/Motorbike/2015_06061",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    1920.5,
+    1378.0,
+    2082.5,
+    1620.6
+   ],
+   "vehicle": "motorcycle",
+   "source": "exdark",
+   "light": "dim (50-85)"
+  },
+  {
+   "uid": "exdark/Car/2015_02882",
+   "type": "FN-wrong-class",
+   "truth": "present",
+   "pred": "absent",
+   "conf": 0.9055,
+   "xyxy": [
+    437.1,
+    447.8,
+    673.6,
+    601.3
+   ],
+   "vehicle": "car",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Car/2015_02882",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.3202,
+   "xyxy": [
+    749.7,
+    366.4,
+    856.8,
+    537.4
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02882",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.2351,
+   "xyxy": [
+    168.6,
+    299.6,
+    276.9,
+    457.8
+   ]
+  },
+  {
+   "uid": "exdark/Bus/2015_02387",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    427.7,
+    163.4,
+    487.0,
+    211.5
+   ],
+   "vehicle": "car",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Bus/2015_02387",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.3903,
+   "xyxy": [
+    0.4,
+    189.6,
+    49.2,
+    333.2
+   ]
+  },
+  {
+   "uid": "exdark/Bus/2015_02039",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.3555,
+   "xyxy": [
+    0.6,
+    118.6,
+    64.5,
+    217.5
+   ]
+  },
+  {
+   "uid": "exdark/Bus/2015_02039",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.3038,
+   "xyxy": [
+    458.0,
+    68.3,
+    523.4,
+    327.0
+   ]
+  },
+  {
+   "uid": "exdark/Bus/2015_02039",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.2544,
+   "xyxy": [
+    346.9,
+    174.3,
+    457.7,
+    314.8
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02917",
+   "type": "FN-missed",
+   "truth": "absent",
+   "xyxy": [
+    70.7,
+    629.5,
+    227.9,
+    758.5
+   ],
+   "vehicle": "truck",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Car/2015_02917",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    0.3,
+    672.3,
+    83.6,
+    765.1
+   ],
+   "vehicle": "car",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Car/2015_02917",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.342,
+   "xyxy": [
+    952.9,
+    619.2,
+    1023.6,
+    741.3
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02923",
+   "type": "FN-missed",
+   "truth": "absent",
+   "xyxy": [
+    527.3,
+    489.5,
+    648.2,
+    592.3
+   ],
+   "vehicle": "bus",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Car/2015_02923",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.6916,
+   "xyxy": [
+    355.8,
+    549.1,
+    451.8,
+    676.1
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02923",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.2679,
+   "xyxy": [
+    230.3,
+    523.7,
+    366.3,
+    625.7
+   ]
+  },
+  {
+   "uid": "exdark/Motorbike/2015_06170",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.4811,
+   "xyxy": [
+    407.0,
+    536.2,
+    488.6,
+    695.9
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02517",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.2536,
+   "xyxy": [
+    78.9,
+    135.5,
+    176.5,
+    214.9
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02606",
+   "type": "FN-wrong-class",
+   "truth": "present",
+   "pred": "absent",
+   "conf": 0.6561,
+   "xyxy": [
+    484.2,
+    347.0,
+    530.5,
+    384.2
+   ],
+   "vehicle": "car",
+   "source": "exdark",
+   "light": "dim (50-85)"
+  },
+  {
+   "uid": "exdark/Car/2015_02606",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.5981,
+   "xyxy": [
+    121.1,
+    278.5,
+    252.3,
+    355.5
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02606",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.2462,
+   "xyxy": [
+    187.8,
+    273.7,
+    290.7,
+    363.7
+   ]
+  },
+  {
+   "uid": "exdark/Motorbike/2015_05795",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.2318,
+   "xyxy": [
+    397.3,
+    0.0,
+    508.0,
+    164.7
+   ]
+  },
+  {
+   "uid": "exdark/Bus/2015_01920",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.1935,
+   "xyxy": [
+    0.0,
+    0.0,
+    331.9,
+    367.6
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02596",
+   "type": "FN-wrong-class",
+   "truth": "present",
+   "pred": "absent",
+   "conf": 0.4071,
+   "xyxy": [
+    239.3,
+    206.0,
+    304.1,
+    262.7
+   ],
+   "vehicle": "car",
+   "source": "exdark",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "exdark/Car/2015_02596",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.4105,
+   "xyxy": [
+    263.0,
+    19.4,
+    347.8,
+    165.9
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02596",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.3361,
+   "xyxy": [
+    340.8,
+    187.4,
+    393.4,
+    242.3
+   ]
+  },
+  {
+   "uid": "exdark/Car/2015_02596",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.2335,
+   "xyxy": [
+    169.3,
+    10.1,
+    347.3,
+    165.0
+   ]
+  },
+  {
+   "uid": "iruvd/3076",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.4149,
+   "xyxy": [
+    1204.8,
+    92.1,
+    1919.8,
+    1011.2
+   ]
+  },
+  {
+   "uid": "iruvd/2339",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.5266,
+   "xyxy": [
+    792.1,
+    248.5,
+    1911.4,
+    772.6
+   ]
+  },
+  {
+   "uid": "iruvd/2339",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.2294,
+   "xyxy": [
+    25.9,
+    415.5,
+    274.8,
+    844.9
+   ]
+  },
+  {
+   "uid": "dashcam/2a070c0e-68af-4e05-9ad2-c28c42902531",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    228.9,
+    315.7,
+    461.5,
+    636.5
+   ],
+   "vehicle": "car",
+   "source": "dashcam",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "dashcam/080b450d-5151-4b34-ad2b-a129e061d7be",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    349.5,
+    144.9,
+    396.0,
+    199.1
+   ],
+   "vehicle": "car",
+   "source": "dashcam",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "dashcam/fc3d19ab-46c0-4a36-a138-1d33fb9dd38e",
+   "type": "FP-background",
+   "pred": "present",
+   "conf": 0.7947,
+   "xyxy": [
+    563.9,
+    144.1,
+    639.7,
+    250.1
+   ]
+  },
+  {
+   "uid": "dashcam/bf333d36-7f3e-4ee6-a4a6-009a20b31dda",
+   "type": "FN-wrong-class",
+   "truth": "present",
+   "pred": "absent",
+   "conf": 0.912,
+   "xyxy": [
+    163.5,
+    143.6,
+    313.0,
+    327.0
+   ],
+   "vehicle": "car",
+   "source": "dashcam",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "dashcam/2be3973e-7fb4-4cf7-8227-db3d50928115",
+   "type": "FN-missed",
+   "truth": "present",
+   "xyxy": [
+    325.0,
+    222.0,
+    499.0,
+    489.1
+   ],
+   "vehicle": "truck",
+   "source": "dashcam",
+   "light": "dark (25-50)"
+  },
+  {
+   "uid": "dashcam/50c0a2c6-39cb-4d81-b6af-cc24bff426f5",
+   "type": "FP-background",
+   "pred": "absent",
+   "conf": 0.2572,
+   "xyxy": [
+    400.4,
+    0.0,
+    527.8,
+    95.6
+   ]
+  }
+ ]
+}
