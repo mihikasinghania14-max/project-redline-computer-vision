@@ -1,0 +1,47 @@
+# secrets
+.roboflow_key
+*.key
+.env
+
+# environments
+.venv/
+__pycache__/
+*.pyc
+
+# third-party data (not redistributable; fetch with scripts/download_sources.py)
+data/raw/
+data/work/
+data/yolo/
+data/annotation_sheets/
+
+# training outputs (weights kept out of git; see models/README.md)
+runs/
+*.pt
+*.onnx
+!models/README.md
+
+# misc
+.DS_Store
+Thumbs.db
+gradio_cached_examples/
+.gradio/
+
+# logs
+*.log
+.pytest_cache/
+outputs/
+data/label_check/
+*.err
+# error galleries contain crops of ExDark/IRUVD images (not redistributable); regenerate with scripts/error_analysis.py
+**/*__errors.jpg
+# audit evidence sheets contain third-party image crops; regenerate with audit/instance_leakage.py
+audit/*.jpg
+finish_all.log
+FINISHED.txt
+.finish_all.lock
+queue*.log
+paper/latex/*.aux
+paper/latex/*.log
+paper/latex/*.out
+paper/latex/redline.pdf
+paper/latex/build.log

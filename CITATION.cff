@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this software or its annotations, please cite it as below."
+title: "Project Redline: rear-reflector visibility detection in low-light road images (reconstruction)"
+authors:
+  - family-names: Singhania
+    given-names: Mihika
+version: 1.0.0
+date-released: 2026-11-28
+license: AGPL-3.0
+keywords:
+  - computer vision
+  - object detection
+  - road safety
+  - low-light
+  - YOLOv8
+  - India
+references:
+  - type: article
+    title: "IRUVD: a new still-image based dataset for automatic vehicle detection"
+    authors:
+      - family-names: Ali
+        given-names: Asfak
+      - family-names: Sarkar
+        given-names: Ram
+      - family-names: Das
+        given-names: Debesh Kumar
+    journal: "Multimedia Tools and Applications"
+    year: 2023
+    doi: 10.1007/s11042-023-15365-2
+  - type: article
+    title: "Getting to know low-light images with the Exclusively Dark dataset"
+    authors:
+      - family-names: Loh
+        given-names: Yuen Peng
+      - family-names: Chan
+        given-names: Chee Seng
+    journal: "Computer Vision and Image Understanding"
+    volume: 178
+    year: 2019
+    doi: 10.1016/j.cviu.2018.10.010
+  - type: software
+    title: "Ultralytics YOLOv8"
+    authors:
+      - family-names: Jocher
+        given-names: Glenn
+      - family-names: Chaurasia
+        given-names: Ayush
+      - family-names: Qiu
+        given-names: Jing
+    year: 2023
+    url: "https://github.com/ultralytics/ultralytics"
