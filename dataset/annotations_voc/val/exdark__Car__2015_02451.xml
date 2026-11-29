@@ -1,0 +1,21 @@
+<annotation>
+  <folder>Car</folder>
+  <filename>2015_02451.jpg</filename>
+  <size>
+    <width>1600</width>
+    <height>1068</height>
+    <depth>3</depth>
+  </size>
+  <object>
+    <name>reflector_present</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <bndbox>
+      <xmin>320</xmin>
+      <ymin>346</ymin>
+      <xmax>1328</xmax>
+      <ymax>774</ymax>
+    </bndbox>
+  </object>
+</annotation>

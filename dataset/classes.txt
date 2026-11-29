@@ -1,0 +1,2 @@
+reflector_present
+reflector_absent
