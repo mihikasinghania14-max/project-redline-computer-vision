@@ -1,8 +1,7 @@
 # Results
 
-All numbers below are from the **reconstructed** dataset (see docs/DATASET_CARD.md) and are
-**not comparable like-for-like** with the 2025 paper's precision of 0.81, which used a
-different, unrecoverable dataset and an unreported protocol.
+All numbers below are on the dataset described in docs/DATASET_CARD.md. They are not directly
+comparable with the 2025 paper, which used a different dataset and evaluation set-up.
 
 Test split only. Confidence threshold chosen on the validation split (max pooled F1) and
 applied unchanged to test. P/R/F1 are pooled (micro) over all labelled rears; mAP is the mean

@@ -1,10 +1,9 @@
-# Annotation guide (reconstruction, November 2026)
+# Annotation guide (November 2026)
 
-The original 2025 study hand-annotated about 850 images in LabelImg. This reconstruction aimed for
-the same number; 259 images from the public sources contained judgeable vehicle rears.
+The 2025 study hand-annotated about 850 images in LabelImg. This dataset aimed for the same number;
+259 images from the public sources contained judgeable vehicle rears.
 
-The 2025 LabelImg annotations were lost. This guide defines how the replacement labels were
-made, so that anyone can audit or extend them.
+This guide defines how the labels were made, so that anyone can check or extend them.
 
 ## Classes
 

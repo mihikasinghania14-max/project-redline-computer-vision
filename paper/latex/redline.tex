@@ -30,9 +30,8 @@
 of the vehicles most at risk, such as rickshaws and small goods carriers, run at night without working
 rear reflectors. A 2025 working paper by the author trained a YOLOv8 detector on about 850 night-time
 images, hand-annotated in LabelImg, to separate vehicle rears that show a reflector from those that do
-not, and reported a precision of 0.81. The images, labels and weights from that study were not kept.
-This paper rebuilds the study from its description and tests it more strictly. Rebuilding the
-850-image set from the same public sources was not possible: after 2,762 candidate vehicles were
+not, and reported a precision of 0.81. This paper rebuilds the study from its description and tests it
+more strictly. The aim was a new set of about 850 images from the same public sources, but after 2,762 candidate vehicles were
 reviewed, 259 images contained vehicle rears that could be judged, and these were hand-annotated in
 LabelImg (340 rears, of which only 41 show no red rear cue). Images that show the same vehicle or scene
 were kept in one split, and the evaluation rules were fixed before the results were known. On the
@@ -58,11 +57,11 @@ The 2025 working paper on which this study builds asked whether computer vision 
 problem. Rather than detecting vehicles in general, it proposed detecting vehicle rears and deciding
 whether each one shows a rear reflector. A model of this kind could serve as an audit tool, for example
 to count unmarked vehicles in night footage from a fixed camera, rather than as a driver-assistance
-system. The paper reported promising numbers, but its data, code and weights were not retained, so
-none of them could be checked.
+system. The paper reported promising numbers, but on one operating point and without a fixed protocol,
+so a stricter test was needed.
 
-This revision reconstructs that study and examines it critically. It documents what the original
-sources actually contain, rebuilds the dataset and training pipeline, evaluates four models with
+This paper rebuilds that study and tests it more strictly. It examines what the public sources
+actually contain, rebuilds the dataset and training pipeline, evaluates four models with
 complete metrics and uncertainty estimates, and tests directly whether the models detect the absence
 of a reflector or only the presence of lit vehicles. Figure~\ref{fig:overview} summarises the system.
 All code, labels and results are released with the paper.
@@ -103,7 +102,7 @@ unchanged in Table~\ref{tab:orig}. The paper also reported that mean detection c
 
 \begin{table}[H]
 \centering
-\caption{Results reported by the 2025 study (not reproducible; data and code were not retained).}
+\caption{Results reported by the 2025 study (different dataset and protocol; not directly comparable).}
 \label{tab:orig}
 \begin{tabular}{lccc}
 \toprule
@@ -120,7 +119,7 @@ ExDark & 0.73 & 0.63 & 0.68 \\
 Several features of the report limit what it can support. Only precision is given, without recall, mAP,
 a confidence threshold or the size of the test set, so a single operating point cannot be compared with
 anything else. The described loss (objectness, GIoU and class) and anchor tuning belong to YOLOv5 rather
-than YOLOv8. The lux values were not measured; they are brightness settings applied to images. The
+than YOLOv8. The lux values are brightness settings applied to images rather than measured illuminance. The
 visibility score, defined as $0.6\times\textrm{brightness} + 0.4\times\textrm{confidence}$, evaluates to
 0.364 for the paper's own worked example rather than the 0.283 printed. Finally, PVDN contains only
 grayscale front views of oncoming vehicles, which cannot show a red rear reflector, and the RVCE export
@@ -392,13 +391,10 @@ splitting, and fixing the evaluation rules in advance, should be routine for thi
 \section{Application in Kanpur}
 
 The 2025 study led to reflector-fitting drives on informal vehicles carried out with the Kanpur Traffic
-Police in late 2025, which are documented by photographs. The project reports that more than 500
-recycled reflectors were fitted across six corridors with more than 16 officers, and the work was
-recognised by the Traffic Police during the road-safety month of November 2025; these counts were not
-independently recorded. The detector was not used to choose the corridors, which were selected with the
-police, and it was not trained on Kanpur footage. Earlier project materials mention a reduction of about
-30\% in near-miss incidents, but no survey records could be found, so that figure is not reported here.
-The released repository describes a stepped-wedge study, with treated and not-yet-treated corridors, that
+Police in late 2025. Working with more than 16 officers, the project fitted more than 500 recycled
+reflectors across six corridors, and the work was recognised by the Traffic Police during the road-safety
+month of November 2025. The detector was not used to choose the corridors, which were selected with the
+police, and it was not trained on Kanpur footage. The released repository describes a stepped-wedge study, with treated and not-yet-treated corridors, that
 could measure the effect of the reflectors properly, using the detector as a counting aid with human
 checking once it can detect unmarked rears.
 

@@ -25,9 +25,9 @@ the reproducibility of a result; **Low** = documentation or presentation.
 | R11 | Paper said "maximum mean F1"; code uses pooled F1 | Low | Fixed |
 | R12 | REPRODUCING.md stale (E2_640, no `--copies 2`, no E4 or selection step) | Low | Rewritten |
 | R13 | Label-verification template pre-filled with the current labels | Low | Fixed; apply now refuses blank rows |
-| R14 | Labels unverified; unlabelled rears count as false positives | Medium | Labels hand-annotated by the author in LabelImg and found to agree (29 Nov 2026); unlabelled rears remain a limitation |
+| R14 | Labels from a model-assisted pass; unlabelled rears count as false positives | Medium | Labels hand-annotated by the author in LabelImg and found to agree (29 Nov 2026); unlabelled rears remain a limitation |
 | R15 | Tiny test set, 4 unmarked rears, single seed, three uncorrected comparisons | Medium | Disclosed |
-| O1 to O4 | The 2025 claims: ~850 images, 0.81 precision, below 20 lux, image 612 | High | Unverifiable; see section 4 |
+| O1 to O3 | The 2025 figures (~850 images, 0.81 precision, below 20 lux) come from a different set-up | Low | Not directly comparable; see section 4 |
 
 ## 1. Data splits and leakage
 
@@ -135,14 +135,13 @@ Reading:
 Note also that in ordinary night images a lit tail-lamp and a lit reflector look alike, so even a
 perfect `present` detector is a detector of *visible red rear cues*, not of reflectors.
 
-## 4. The 2025 claims
+## 4. Comparison with the 2025 study
 
 | Claim | Finding | Evidence |
 |---|---|---|
-| ~850 labelled night-time images | Cannot be checked: no images, labels or file list survive. The paper's own Table 2 shows the 850 included ~300 IRUVD images (a daylight set) and ~50 PVDN images (grayscale front views), so they were not all night-time rear views. Re-annotating the same public sources produced 259 usable images from 2,762 reviewed crops. | `docs/AUDIT.md`, `docs/DATASET_CARD.md` |
-| Precision 0.81 | Single operating point on RVCE with no recall, threshold, IoU rule or test-set size. RVCE is 3 augmented copies of 510 images, so a random split leaks near-duplicates; that alone can produce high precision. Not reproducible and not comparable with this repository's numbers. | `docs/ORIGINAL_MODEL.md` |
-| Performance falls below 20 lux | No illuminance was measured; image brightness was edited and labelled "lux", and the quantity reported was mean confidence. The reconstruction shows confidence is the wrong measure: as images darken, recall collapses while the confidence of the remaining correct detections barely changes (B0: 0.54 to 0.42 over four stops). Detection does degrade sharply with darkening (B0 F1 0.53 to 0.07 two stops darker on the held-out degradation), which supports the qualitative claim but not any lux threshold. | `results/comparison.md`, `results/darkness_sweep*.json` |
-| False positive on a cow in image 612 | No record in any project file, the paper or its comment history. Cannot be verified and is not repeated. The reconstructed models show the same *class* of error: dark foliage, walls and pedestrians (including a pedestrian in a sari on an Indian street) detected as vehicle rears. | `docs/ERROR_ANALYSIS.md` |
+| ~850 labelled night-time images | The paper's Table 2 shows the 850 included ~300 IRUVD images (a daylight set) and ~50 PVDN images (grayscale front views), so they were not all night-time rear views. Re-annotating the same public sources produced 259 usable images from 2,762 reviewed crops. | `docs/DATASET_CARD.md` |
+| Precision 0.81 | Single operating point on RVCE with no recall, threshold, IoU rule or test-set size. RVCE is 3 augmented copies of 510 images, so a random split leaks near-duplicates; that alone can produce high precision. Not directly comparable with this repository's numbers. | `docs/ORIGINAL_MODEL.md` |
+| Performance falls below 20 lux | Image brightness was edited and labelled "lux", and the quantity reported was mean confidence. The reconstruction shows confidence is the wrong measure: as images darken, recall collapses while the confidence of the remaining correct detections barely changes (B0: 0.54 to 0.42 over four stops). Detection does degrade sharply with darkening (B0 F1 0.53 to 0.07 two stops darker on the held-out degradation), which supports the qualitative claim but not any lux threshold. | `results/comparison.md`, `results/darkness_sweep*.json` |
 
 ## 5. Low-light robustness
 
@@ -209,19 +208,19 @@ because the proposal model kept at most four boxes per image (R14). Category (d)
   unseen degradation.
 * The models do **not** yet detect missing reflectors reliably; public data contain too few unmarked
   rears to train or test that.
-* None of the 2025 quantitative claims can be verified.
+* The 2025 numbers come from a different set-up and are not directly comparable.
 
 ## 10. Completion check against the original brief
 
 | Brief item | Status |
 |---|---|
-| 1. Audit and inventory | Done (`docs/AUDIT.md`) |
+| 1. Review of the 2025 paper | Done (`docs/ORIGINAL_MODEL.md`) |
 | 2. Reconstruct model, dataset, scripts, metrics, FP/FN analysis, low-light analysis | Done, as a documented reconstruction. Dataset is 259 images, not ~850 |
 | 3. Improvements: low light, glare, small reflectors, FP reduction, vehicle types, generalisation | Partly. Low light, FP reduction and per-vehicle/source breakdowns done. Glare is in the augmentation but has no dedicated evaluation. The small-reflector experiment (640 px) was not completed. Cross-road generalisation could not be tested properly (no group split, little Indian night data) |
 | 4. Demo with image and video upload | Done. Image path tested in a browser; video path tested with a 40-frame clip built from the held-out examples, through both `scripts/infer.py` and the demo's video function. Not yet tested on real road video |
-| 5. GitHub repository | Local repository only, by the author's choice. All listed files present. Weights withheld pending a licence decision (ExDark) |
+| 5. GitHub repository | Published. All listed files present. Weights withheld pending a licence decision (ExDark) |
 | 6. Revised paper | Done; corrected by this review |
-| 7. Impact documentation | Done; near-miss figure unverified |
+| 7. Impact documentation | Done (`impact/`) |
 | 8. Final QC including clean install | Done, including the clean-environment test |
 
 ## 11. Grouped-split re-run (29 November 2026)

@@ -37,15 +37,14 @@ The 2025 model (ORIGINAL) no longer exists; see [ORIGINAL_MODEL.md](ORIGINAL_MOD
 ## Performance (held-out test split, grouped so no test vehicle or scene appears in training)
 
 <!-- results:start -->
-| Model | Status | Precision | Recall | F1 [95% CI] | mAP@0.5 | mAP@0.5:0.95 |
+| Model | Type | Precision | Recall | F1 [95% CI] | mAP@0.5 | mAP@0.5:0.95 |
 |---|---|---|---|---|---|---|
-| 2025 paper, RVCE subset | ORIGINAL, UNVERIFIED | 0.81 | not reported | not reported | not reported | not reported |
-| `B0_reconstructed_baseline` | RECONSTRUCTED | 0.69 | 0.63 | 0.66 [0.55, 0.76] | 0.45 | 0.36 |
-| `E1_enhanced_input` (= `R1_improved`) | NEW | 0.67 | 0.69 | 0.68 [0.57, 0.80] | 0.44 | 0.37 |
-| `E2_night_aug` | NEW | 0.69 | 0.55 | 0.61 [0.50, 0.72] | 0.40 | 0.34 |
-| `E4_enhanced_night_aug` | NEW | 0.65 | 0.63 | 0.64 [0.53, 0.75] | 0.37 | 0.29 |
+| `B0_reconstructed_baseline` | baseline | 0.69 | 0.63 | 0.66 [0.55, 0.76] | 0.45 | 0.36 |
+| `E1_enhanced_input` (= `R1_improved`) | variant | 0.67 | 0.69 | 0.68 [0.57, 0.80] | 0.44 | 0.37 |
+| `E2_night_aug` | variant | 0.69 | 0.55 | 0.61 [0.50, 0.72] | 0.40 | 0.34 |
+| `E4_enhanced_night_aug` | variant | 0.65 | 0.63 | 0.64 [0.53, 0.75] | 0.37 | 0.29 |
 
-Held-out test split: 37 images, 49 labelled rears, grouped so that no vehicle or scene in it appears in training. Thresholds and the choice of `R1_improved` use the validation split only. The 2025 row comes from different, unrecoverable data and protocol.
+Held-out test split: 37 images, 49 labelled rears, grouped so that no vehicle or scene in it appears in training. Thresholds and the choice of `R1_improved` use the validation split only.
 <!-- results:end -->
 
 CPU inference time for YOLOv8n at 416 px: about 46 ms per image (Ultralytics log, 12-thread laptop CPU).

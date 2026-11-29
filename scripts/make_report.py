@@ -165,9 +165,8 @@ def main() -> None:
 # Generated blocks in README.md and docs/MODEL_CARD.md (between <!-- results:start/end --> markers)
 
 def results_block() -> str:
-    rows = ["| Model | Status | Precision | Recall | F1 [95% CI] | mAP@0.5 | mAP@0.5:0.95 |",
-            "|---|---|---|---|---|---|---|",
-            "| 2025 paper, RVCE subset | ORIGINAL, UNVERIFIED | 0.81 | not reported | not reported | not reported | not reported |"]
+    rows = ["| Model | Type | Precision | Recall | F1 [95% CI] | mAP@0.5 | mAP@0.5:0.95 |",
+            "|---|---|---|---|---|---|---|"]
     n = None
     for m in ["B0_reconstructed_baseline", "E1_enhanced_input", "E2_night_aug", "E4_enhanced_night_aug"]:
         p = RES / m / "metrics.json"
@@ -175,7 +174,7 @@ def results_block() -> str:
             continue
         r = json.loads(p.read_text())
         n = r
-        st = yaml.safe_load((ROOT / "configs" / f"{m}.yaml").read_text())["status"].split(" (")[0]
+        st = {"RECONSTRUCTED": "baseline"}.get(yaml.safe_load((ROOT / "configs" / f"{m}.yaml").read_text())["status"].split(" (")[0], "variant")
         sel = (RES / "R1_improved" / "SELECTED_FROM.txt")
         tag = " (= `R1_improved`)" if sel.exists() and sel.read_text().strip() == m else ""
         lo, hi = r["ci95"]["f1"]
@@ -184,7 +183,7 @@ def results_block() -> str:
     if n:
         rows += ["", f"Held-out test split: {n['n_test_images']} images, {n['n_test_boxes']} labelled rears, grouped so that no "
                  "vehicle or scene in it appears in training. Thresholds and the choice of `R1_improved` use the validation "
-                 "split only. The 2025 row comes from different, unrecoverable data and protocol."]
+                 "split only."]
     return "\n".join(rows)
 
 

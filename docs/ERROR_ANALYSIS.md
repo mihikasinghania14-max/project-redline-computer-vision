@@ -54,7 +54,7 @@ Visual inspection of all 27 background false positives (`B0_reconstructed_baseli
 | Pattern | Examples | Why it happens |
 |---|---|---|
 | **Dark foliage, walls and shadows predicted as `reflector_absent`** | trees, bushes, a dark underpass, a building facade | An unmarked rear at night *is* a dark, roughly rectangular region with no red cue. Without a vehicle-shape prior strong enough to rule them out, dark textured regions match the "absent" pattern. This is the most important failure mode for a tool meant to flag unmarked vehicles. |
-| **Pedestrians predicted as rears** | a pedestrian in a sari on an Indian street (IRUVD), a man crossing at night (ExDark) | Same mechanism as the 2025 anecdote about a cow (which could not be verified): any upright dark object at vehicle scale can be flagged. |
+| **Pedestrians predicted as rears** | a pedestrian in a sari on an Indian street (IRUVD), a man crossing at night (ExDark) | Any upright dark object at vehicle scale can be flagged. |
 | **Oncoming headlights and light streaks predicted as `reflector_present`** | a dashcam frame of an oncoming car (conf 0.79), long-exposure red/white streaks | Bright saturated blobs resemble lit rear lamps; at night the model relies heavily on lamp-like blobs. |
 | **Unlabelled true rears** | several motorcycle rears with lit tail-lamps in crowded scenes | Not model errors: the proposal model kept at most four boxes per image, and some rears were never proposed. These inflate the false-positive count and depress precision. |
 

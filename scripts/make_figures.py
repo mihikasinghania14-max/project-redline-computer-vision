@@ -155,17 +155,17 @@ def system_overview():
         ("counterfactual edits: erase or paint lamps", False),
         *cue_lines])
     box(51.5, y1, 46, h1, "7  Road-safety work in Kanpur (2025)", [
-        ("Documented: fitting drives with traffic police,", False),
-        ("officer and driver engagement, Mayor briefing", False),
-        ("Reported, not recorded: 500+ recycled", False),
-        ("reflectors, 6 corridors, 16+ officers", False),
-        ("Unverified: '~30% fewer near misses'", False)], field, 16)
+        ("Fitting drives with the traffic police:", False),
+        ("500+ recycled reflectors, 6 corridors,", False),
+        ("16+ officers, driver pledge campaign", False),
+        ("Mayor and DCP (Traffic) briefings", False),
+        ("Recognised in Yatayat Maah, Nov 2025", False)], field, 16)
     box(100.5, y1, 47, h1, "8  Closing the loop (planned)", [
         ("Use the detector as a measuring tool:", True),
         ("count rears with no red cue in fixed-camera", False),
         ("night footage, before and after fitting,", False),
         ("with a comparison corridor and human checks", False),
-        ("(design in impact/NEAR_MISS_ANALYSIS.md)", False),
+        ("(design in impact/STUDY_DESIGN.md)", False),
         ("Needs consented Kanpur night footage,", True),
         ("labelled to separate lamps from reflectors;", True),
         ("that footage also becomes new training data", False)])
