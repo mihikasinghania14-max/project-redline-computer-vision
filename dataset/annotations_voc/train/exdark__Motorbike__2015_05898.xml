@@ -1,0 +1,21 @@
+<annotation>
+  <folder>Motorbike</folder>
+  <filename>2015_05898.jpg</filename>
+  <size>
+    <width>338</width>
+    <height>507</height>
+    <depth>3</depth>
+  </size>
+  <object>
+    <name>reflector_present</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <bndbox>
+      <xmin>185</xmin>
+      <ymin>195</ymin>
+      <xmax>231</xmax>
+      <ymax>258</ymax>
+    </bndbox>
+  </object>
+</annotation>
