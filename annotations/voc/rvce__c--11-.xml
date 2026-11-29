@@ -1,0 +1,21 @@
+<annotation>
+  <folder>images</folder>
+  <filename>c--11-_jpg.rf.116a4e74b459b9bfe75c794ec2a16778.jpg</filename>
+  <size>
+    <width>416</width>
+    <height>416</height>
+    <depth>3</depth>
+  </size>
+  <object>
+    <name>reflector_present</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <bndbox>
+      <xmin>85</xmin>
+      <ymin>80</ymin>
+      <xmax>390</xmax>
+      <ymax>385</ymax>
+    </bndbox>
+  </object>
+</annotation>

@@ -1,0 +1,33 @@
+<annotation>
+  <folder>Motorbike</folder>
+  <filename>2015_06061.JPG</filename>
+  <size>
+    <width>3264</width>
+    <height>2448</height>
+    <depth>3</depth>
+  </size>
+  <object>
+    <name>reflector_present</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <bndbox>
+      <xmin>2222</xmin>
+      <ymin>1321</ymin>
+      <xmax>2424</xmax>
+      <ymax>1579</ymax>
+    </bndbox>
+  </object>
+  <object>
+    <name>reflector_present</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <bndbox>
+      <xmin>1920</xmin>
+      <ymin>1378</ymin>
+      <xmax>2082</xmax>
+      <ymax>1621</ymax>
+    </bndbox>
+  </object>
+</annotation>

@@ -1,0 +1,33 @@
+<annotation>
+  <folder>Car</folder>
+  <filename>2015_02944.jpg</filename>
+  <size>
+    <width>1095</width>
+    <height>730</height>
+    <depth>3</depth>
+  </size>
+  <object>
+    <name>reflector_present</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <bndbox>
+      <xmin>901</xmin>
+      <ymin>294</ymin>
+      <xmax>1095</xmax>
+      <ymax>430</ymax>
+    </bndbox>
+  </object>
+  <object>
+    <name>reflector_absent</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <bndbox>
+      <xmin>85</xmin>
+      <ymin>292</ymin>
+      <xmax>258</xmax>
+      <ymax>408</ymax>
+    </bndbox>
+  </object>
+</annotation>
